@@ -119,7 +119,7 @@ Type
 
     procedure Connect(pURL:String);overload;
     procedure Close;
-    function Connected: Boolean; overload;
+    function Connected: Boolean; override;
     property Upgraded: Boolean read FUpgraded;
 
     procedure writeText(pMsg:String);
@@ -293,7 +293,7 @@ begin
 
   ExtendedPayloadLength:= 0;
   if pMsg.Length<=125 then
-    MASK := MASK+pMsg.Length
+    MASK := MASK+Cardinal(pMsg.Length)
   else
   if pMsg.Length<intPower(2,16) then
   begin
@@ -428,8 +428,6 @@ begin
   if Connected then
     lInternalClient := TTask.Run(
       procedure
-      var
-        extended_payload_length: cardinal;
       begin
 
         try
